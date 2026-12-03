@@ -1,0 +1,10 @@
+{
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "warm_requests": 100,
+  "successful_warm_requests": 100,
+  "first_request_ms": 4.76,
+  "median_ms": 0.89,
+  "p95_ms": 1.17,
+  "max_ms": 2.9
+}

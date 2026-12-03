@@ -1,5 +1,5 @@
 
-# CareBalance AI Alpha
+# CareBalance AI — Final course release
 
 CareBalance AI is an educational prototype that uses synthetic staffing data to generate seven day staffing demand forecasts and illustrative workload risk estimates for one department.
 
@@ -83,7 +83,7 @@ npm run build
 
 GitHub Actions automatically runs backend tests and builds the frontend for each push and pull request.
 
-The pipeline currently verifies testing and build success. Automated deployment is not configured.
+The proposed final pipeline verifies backend coverage, frontend logic, build and ephemeral staging via HTTP smoke tests. Final GitHub run evidence is required; persistent deployment is not configured.
 
 ## System Architecture
 
@@ -102,7 +102,7 @@ The regression model is cached to avoid unnecessary retraining during forecast r
 
 ## Security and Privacy
 
-Authentication and user authorization are not implemented in the Alpha release.
+Authentication and user authorization are not implemented.
 
 The application must not be used with real patient, employee, or other sensitive information.
 
@@ -181,7 +181,7 @@ The reviewer recommended:
 - Expand forecasting to additional departments.
 - Improve the dashboard and reporting capabilities.
 
-## Alpha Release Status
+## Historical Alpha Release Status
 
 The Alpha release demonstrates:
 
@@ -195,3 +195,16 @@ The Alpha release demonstrates:
 - Peer review feedback and documented improvement priorities
 
 CareBalance AI remains an educational prototype and is not intended for real staffing, clinical, or employee decisions.
+
+## Final delivery documentation
+
+- [Installation and staging](docs/INSTALLATION.md)
+- [User guide](docs/USER_GUIDE.md)
+- [API documentation](docs/API_DOCUMENTATION.md)
+- [Interface design](docs/INTERFACE_DESIGN.md)
+- [Testing report](docs/TESTING_REPORT.md)
+- [Performance report](docs/PERFORMANCE_REPORT.md)
+- [CI/CD evidence](docs/CI_CD_EVIDENCE.md)
+- [Team contributions](docs/CONTRIBUTIONS.md)
+
+The final candidate is intended for educational demonstration only. Verify the final workflow and manual browser acceptance before release.

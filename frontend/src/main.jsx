@@ -2,8 +2,9 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import { validateScenario, summarize } from './forecast.js';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '' : 'http://localhost:8000');
 
 function App() {
   const [staff, setStaff] = useState(9);
@@ -16,6 +17,7 @@ function App() {
     e.preventDefault();
     setLoading(true);
     setError('');
+    setData(null);
 
     try {
       const response = await fetch(`${API}/api/forecast`, {
@@ -23,11 +25,8 @@ function App() {
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
-          department: 'General Care',
-          available_staff: Number(staff),
-          hours_per_staff: Number(hours)
-        })
+        body: JSON.stringify(validateScenario(staff, hours)),
+        signal: AbortSignal.timeout(15000)
       });
 
       if (!response.ok) {
@@ -36,11 +35,13 @@ function App() {
         );
       }
 
-      setData(await response.json());
+      const result = await response.json();
+      summarize(result);
+      setData(result);
     } catch (err) {
       setData(null);
       setError(
-        `${err.message}. Check that the backend is running.`
+        `${err.message} Please check your inputs or API connection and retry.`
       );
     } finally {
       setLoading(false);
@@ -51,7 +52,7 @@ function App() {
     <main>
       <header>
         <div className="eyebrow">
-          ALPHA RELEASE · SYNTHETIC DEMO
+          FINAL COURSE RELEASE · SYNTHETIC DEMO
         </div>
         <h1>CareBalance AI</h1>
         <p>
@@ -72,8 +73,9 @@ function App() {
               max="1000"
               step="1"
               required
+              disabled={loading}
               value={staff}
-              onChange={e => setStaff(e.target.value)}
+              onChange={e => { setStaff(e.target.value); setData(null); }}
             />
           </label>
 
@@ -81,12 +83,13 @@ function App() {
             Hours per staff member
             <input
               type="number"
-              min="0.1"
+              min="0.000001"
               max="24"
               step="any"
               required
+              disabled={loading}
               value={hours}
-              onChange={e => setHours(e.target.value)}
+              onChange={e => { setHours(e.target.value); setData(null); }}
             />
           </label>
 
@@ -96,6 +99,7 @@ function App() {
         </form>
       </section>
 
+      {loading && <p role="status">Generating seven-day forecast…</p>}
       {error && (
         <p className="error" role="alert">
           {error}
@@ -103,20 +107,26 @@ function App() {
       )}
 
       {data && (
-        <section className="panel">
+        <section className="panel" aria-live="polite">
           <h2>General Care · Next seven days</h2>
           <p className="note">{data.disclaimer}</p>
 
-          <div className="tablewrap">
+          <div className="summary">
+            <div><strong>{summarize(data).high}/7</strong> High-risk days</div>
+            <div><strong>{summarize(data).required.toFixed(1)}</strong> Required hours (7 days)</div>
+            <div><strong>{summarize(data).capacity.toFixed(1)}</strong> Capacity hours (7 days)</div>
+          </div>
+          <div className="tablewrap" tabIndex="0" role="region" aria-label="Seven-day forecast table">
             <table>
+              <caption>Daily forecast; N/A means zero staffing capacity.</caption>
               <thead>
                 <tr>
-                  <th>Date</th>
-                  <th>Patients</th>
-                  <th>Required hours</th>
-                  <th>Capacity hours</th>
-                  <th>Utilization</th>
-                  <th>Risk</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Patients</th>
+                  <th scope="col">Required hours</th>
+                  <th scope="col">Capacity hours</th>
+                  <th scope="col">Utilization</th>
+                  <th scope="col">Risk</th>
                 </tr>
               </thead>
 

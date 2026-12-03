@@ -1,0 +1,5 @@
+# CI/CD evidence
+
+The supplied repository screenshots show historical Alpha checks: 21 workflow runs, latest visible main run #21 successful in 20 seconds on November 17, 2026 (commit 5179fc3, merge PR #5). PR #4 checks also passed. These are historical results, not evidence that the final candidate passed. See [workflow screenshot](evidence/alpha-workflow.png) and [CI history](evidence/alpha-ci-history.png).
+
+The updated workflow runs backend tests and statement coverage, API benchmark, frontend helper tests, frontend build and ephemeral integrated staging with real HTTP smoke checks. It uploads verification reports and the staged application. It does not deploy to a persistent public host. After opening the final PR, inspect the workflow, download reports, capture the green staging step and final workflow summary, then add the screenshots and link to the run. A persistent deployment, if required, must be agreed and configured by the team; do not label historical checks as deployment evidence.
