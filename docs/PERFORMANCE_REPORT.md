@@ -5,8 +5,11 @@
 - Project: CareBalance AI
 - Team: Team 5
 - Course: CMSC 495 – Computer Science Capstone
-- Verification date: December 5, 2026
+- Final verification date: December 6, 2026
 - Pull request: #6 – Unit 8 Final Interface Design and System Delivery
+- Final merge commit: 56c6d2e
+- Final post-merge verification: GitHub Actions workflow #34
+- Release status: Peer approved, merged into main, and successfully verified.
 
 ## Performance Testing Methodology
 
@@ -27,58 +30,95 @@ The cached machine learning model avoids unnecessary retraining during individua
 
 ## Final Performance Results
 
-The following measurements were obtained from GitHub Actions workflow #24 at commit 1e064f7.
+The following measurements were obtained from GitHub Actions workflow #34 following the successful merge of pull request #6 into the main branch at commit 56c6d2e.
 
 | Performance metric | Result |
 |---|---|
-| First request response time | 7.03 ms |
-| Median warm request response time | 2.06 ms |
-| 95th percentile response time | 2.26 ms |
-| Maximum warm request response time | 2.67 ms |
+| First request response time | 11.29 ms |
+| Median warm request response time | 3.09 ms |
+| 95th percentile response time | 3.90 ms |
+| Maximum warm request response time | 4.11 ms |
 | Successful warm requests | 100/100 |
 | Warm request success rate | 100% |
-| Complete CI/CD workflow duration | 53 seconds |
-| Verification and staging job duration | 50 seconds |
+| Complete CI/CD workflow duration | 46 seconds |
+| Verification and staging job duration | 43 seconds |
 
-The results demonstrate consistent API responsiveness and successful request processing within the tested environment.
+The results demonstrate successful request processing and consistent API responsiveness within the tested environment.
 
 ## Performance Interpretation
 
-The median warm request response time of 2.06 milliseconds demonstrates efficient in-process forecast generation under the tested sequential workload.
+The median warm request response time of 3.09 milliseconds demonstrates efficient in-process forecast generation under the tested sequential workload.
 
 The first request required additional processing time compared with subsequent warm requests.
 
 These measurements represent API processing and test-client overhead. They do not represent browser rendering time, external network latency, concurrent throughput, or production infrastructure performance.
 
-Earlier benchmark executions produced different response times. Such variation is expected across execution environments. The results in this report specifically reference workflow #24.
+Earlier benchmark executions produced different response times. Such variation is expected across execution environments.
+
+## Historical Benchmark Comparison
+
+| Performance metric | Workflow #24 | Final workflow #34 |
+|---|---|---|
+| First request | 7.03 ms | 11.29 ms |
+| Median warm request | 2.06 ms | 3.09 ms |
+| 95th percentile | 2.26 ms | 3.90 ms |
+| Maximum warm request | 2.67 ms | 4.11 ms |
+| Successful warm requests | 100/100 | 100/100 |
+| CI/CD workflow duration | 53 seconds | 46 seconds |
+| Verification and staging duration | 50 seconds | 43 seconds |
+
+Both workflows successfully processed all benchmark requests. Differences in execution times reflect observed run-to-run variation and do not independently establish a performance regression or improvement.
+
+Workflow #34 serves as the final post-merge verification baseline for the academic release.
 
 ## Supporting Verification Results
 
 - Backend automated tests: 15/15 passed.
-- Frontend logic tests: 4/4 passed.
 - Backend statement coverage: 93.75%.
-- Manual browser acceptance tests: 8/8 passed.
+- Frontend automated testing step: Passed.
 - Integrated staging smoke test: Passed.
 - Frontend application build: Passed.
+- Final CI/CD workflow: Passed.
+- Peer review approvals: Two.
+- Pull request #6: Successfully merged into main.
 
-These results support the reliability of the tested academic release candidate.
+Earlier release candidate verification also documented:
 
-## Performance Evidence
+- Frontend logic tests: 4/4 passed.
+- Manual browser acceptance tests: 8/8 passed.
 
-- [GitHub Actions workflow #24 and verification artifacts](https://github.com/morgan41/Computer-Science-Capstone-Team-5/actions/runs/47583490685)
-- [Final workflow summary](evidence/final-workflow-summary.png)
-- [Completed verification steps](evidence/final-workflow-steps.png)
-- [Earlier local benchmark results](evidence/benchmark.json)
+These results support the reliability of the tested academic release.
+
+## Final Performance Evidence
+
+- [Final post-merge verification reports](evidence/final-workflow-34/)
+- [Final API benchmark results](evidence/final-workflow-34/benchmark.json)
+- [Final backend test results](evidence/final-workflow-34/backend-tests.txt)
+- [Final backend coverage report](evidence/final-workflow-34/coverage.txt)
+- [Machine-readable coverage report](evidence/final-workflow-34/coverage.xml)
+- [Integrated smoke test results](evidence/final-workflow-34/smoke.txt)
+- [Integrated staging log](evidence/final-workflow-34/staging.log)
+- [Pull request #6 and peer reviews](https://github.com/morgan41/Computer-Science-Capstone-Team-5/pull/6)
+- [GitHub Actions workflow history](https://github.com/morgan41/Computer-Science-Capstone-Team-5/actions)
 - [Testing and reliability report](TESTING_REPORT.md)
 - [CI/CD verification report](CI_CD_EVIDENCE.md)
 
-The workflow #24 performance measurements are contained in benchmark.json within the downloadable verification-reports artifact. The repository's earlier local benchmark file represents a separate execution.
+## Historical Performance Evidence
+
+- [GitHub Actions workflow #24 and verification artifacts](https://github.com/morgan41/Computer-Science-Capstone-Team-5/actions/runs/47583490685)
+- [Earlier workflow summary](evidence/Final-workflow-summary.png)
+- [Earlier verification steps](evidence/final-workflow-steps.png)
+- [Earlier local benchmark results](evidence/benchmark.json)
+
+The original benchmark files and screenshots are retained for historical traceability. Final post-merge measurements are stored separately in the final-workflow-34 evidence directory.
 
 ## Reproducing the Benchmark
 
 Run the following command from the repository root after installing the required dependencies:
 
-    PYTHONPATH=backend python scripts/benchmark.py
+```bash
+PYTHONPATH=backend python scripts/benchmark.py
+```
 
 Results may vary depending on hardware, operating system, dependencies, and execution environment.
 
@@ -119,7 +159,9 @@ Successful functional testing does not establish comprehensive security assuranc
 
 The CI/CD workflow successfully builds and stages the integrated application and performs HTTP smoke testing in an ephemeral verification environment.
 
-The staged application was also successfully tested locally using Safari on macOS.
+The staged application was also successfully tested locally using Safari on macOS during release candidate verification.
+
+Final post-merge workflow #34 successfully completed automated testing, application building, integrated staging, smoke testing, and verification artifact generation.
 
 These activities demonstrate integrated application delivery but do not constitute persistent production deployment.
 
@@ -127,6 +169,8 @@ These activities demonstrate integrated application delivery but do not constitu
 
 CareBalance AI demonstrated successful automated testing, consistent in-process API performance, integrated staging verification, and browser-based acceptance testing.
 
-The results support academic release readiness within the tested environment, subject to final peer approval and merge confirmation.
+Pull request #6 received two peer review approvals and was successfully merged into the main branch. Final post-merge workflow #34 completed successfully, and its verification reports are preserved within the repository.
+
+The results support academic release readiness within the tested environment.
 
 CareBalance AI remains an educational prototype and must not be used for actual clinical, staffing, or employee management decisions.
