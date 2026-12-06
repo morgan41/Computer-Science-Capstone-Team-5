@@ -1,31 +1,66 @@
-
-name: Alpha checks
-
+name: Final delivery checks
 on:
   push:
   pull_request:
-
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  backend:
+  verify-and-stage:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -r backend/requirements-dev.txt
-      - run: python -m pytest backend/tests -q
-        env:
-          PYTHONPATH: backend
-
-  frontend:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - run: python -m pip install -r backend/requirements-dev.txt
+      - name: Backend tests and coverage
+        run: |
+          mkdir -p reports
+          set -o pipefail
+          python -m coverage run --source=backend/app -m pytest backend/tests -q | tee reports/backend-tests.txt
+          python -m coverage report -m --fail-under=90 | tee reports/coverage.txt
+          python -m coverage xml -o reports/coverage.xml
+        env:
+          PYTHONPATH: backend
+      - name: Benchmark API
+        run: python scripts/benchmark.py > reports/benchmark.json
+        env:
+          PYTHONPATH: backend
       - run: npm install
         working-directory: frontend
-      - run: npm run build
+      - name: Frontend tests
+        run: npm test
         working-directory: frontend
+      - name: Build frontend
+        run: npm run build
+        working-directory: frontend
+      - name: Stage integrated application and smoke test
+        run: |
+          PYTHONPATH=backend python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > reports/staging.log 2>&1 &
+          set -o pipefail
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:8000/api/health; then break; fi
+            sleep 1
+          done
+          python scripts/smoke.py | tee reports/smoke.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-reports
+          path: reports/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staged-application
+          path: |
+            backend/app/
+            backend/data/
+            backend/requirements.txt
+            frontend/dist/
+            README.md
+            docs/*.md

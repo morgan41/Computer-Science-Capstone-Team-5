@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 from sklearn.linear_model import LinearRegression
 
 
-app = FastAPI(title="CareBalance AI Alpha", version="0.1.0")
+app = FastAPI(title="CareBalance AI", version="1.0.0")
 
 # Allow the local React frontend to access the API.
 app.add_middleware(
@@ -146,3 +146,10 @@ def forecast(payload: ForecastRequest):
         ),
         "forecast": output,
     }
+
+# A built frontend can be served from the same origin as the API.
+from fastapi.staticfiles import StaticFiles
+
+frontend_dist = Path(__file__).resolve().parents[2] / 'frontend' / 'dist'
+if (frontend_dist / 'index.html').is_file():
+    app.mount('/', StaticFiles(directory=frontend_dist, html=True), name='frontend')

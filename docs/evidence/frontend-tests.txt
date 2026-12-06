@@ -1,0 +1,38 @@
+
+> carebalance-ai@1.0.0 test
+> node --test src/*.test.js
+
+TAP version 13
+# Subtest: valid scenario including zero staff
+ok 1 - valid scenario including zero staff
+  ---
+  duration_ms: 1.215704
+  type: 'test'
+  ...
+# Subtest: reject invalid inputs
+ok 2 - reject invalid inputs
+  ---
+  duration_ms: 0.485202
+  type: 'test'
+  ...
+# Subtest: summarize zero capacity
+ok 3 - summarize zero capacity
+  ---
+  duration_ms: 1.020778
+  type: 'test'
+  ...
+# Subtest: reject malformed response
+ok 4 - reject malformed response
+  ---
+  duration_ms: 0.194765
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.808985
