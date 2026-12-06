@@ -1,0 +1,1 @@
+Staging smoke test passed: HTML, health and forecast over HTTP.
